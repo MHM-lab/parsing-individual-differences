@@ -9,9 +9,9 @@
 SLUG = 'parsing-individual-differences'
 
 TITLE = 'Parsing Individual Differences in Brain Disorders'
-SUBTITLE = 'Fourteen lectures, four speakers, one question: how different is each patient?'
-LEAD = ('Two people can share a diagnosis and have very different brains. This seminar follows that idea '
-        'from the clinic to the scanner, ending with normative modelling: reading each person against the '
+SUBTITLE = 'Fourteen sessions, four speakers, one question: how different is each patient?'
+LEAD = ('Two people can share a diagnosis and have very different brains. This course follows that idea '
+        'from the clinic to the scanner, building up to normative modeling: reading each person against the '
         'healthy range instead of a group average.')
 META = 'Winter term · weekly through the semester · Friedrich Schiller University Jena · taught by the MHM Lab'
 
@@ -21,10 +21,10 @@ HERO_FIGURE = True
 # About the course: a short paragraph and what students can do by the end.
 ABOUT = ('Psychiatry still diagnoses by symptoms, and most brain research compares **groups**: patients versus '
          'controls. But people with the same diagnosis can differ more from one another than from healthy people. '
-         'The seminar moves from the clinical picture of **bipolar disorder and schizophrenia**, through what '
-         'structural and functional **brain biomarkers** can measure, to **normative modelling**, which charts the '
+         'The course moves from the clinical picture of **bipolar disorder and schizophrenia**, through what '
+         'structural and functional **brain biomarkers** can measure, to **normative modeling**, which charts the '
          'healthy brain across the lifespan and asks where each individual sits on that chart. '
-         'Lectures and readings are updated regularly.')
+         'Sessions and readings are updated regularly.')
 OUTCOMES = [
     'explain why group averages can hide the variation that matters clinically',
     'describe what structural and functional MRI measure, and what makes a good biomarker',
@@ -35,7 +35,7 @@ OUTCOMES = [
 # Session format. FORMAT_TEXT is shown above the time bar; each block is (minutes, label).
 # Leave BLOCKS empty ([]) if the course has no fixed session rhythm (for example weekend blocks).
 FORMAT_TITLE = 'How the sessions work'
-FORMAT_TEXT = ('The seminar runs **weekly through the semester**: fourteen sessions, one topic each. '
+FORMAT_TEXT = ('The course runs **weekly through the semester**: fourteen sessions, one topic each. '
                'Across the semester you meet three kinds of session:')
 BLOCKS = []
 FORMAT_STEPS = [  # (small label, bold title, description)
@@ -76,7 +76,7 @@ SPEAKERS = {  # tag: (first name, last name, role, photo file in photos/, short 
                'Leads the MHM Lab; develops machine-learning approaches to find individual-level factors in mental and '
                'neurological disorders. PhD, Radboud University; research posts in the Netherlands, Norway and the UK.'),
     'Mebin': ('Mebin Muhammed', 'Hamzakoya Sulaikha', 'PhD Candidate', 'mebin.jpg',
-              'Builds longitudinal normative models for neuroimaging and other modalities, drawing on dynamic modelling. '
+              'Builds longitudinal normative models for neuroimaging and other modalities, drawing on dynamic modeling. '
               'M.Tech, IIT Ropar.'),
     'Athu': ('Atharva (Athu)', 'Kand', 'PhD Candidate', 'athu.jpg',
              'Models how individual brain structure and function diverge over time, with stochastic, biologically '
@@ -90,7 +90,7 @@ SPEAKERS = {  # tag: (first name, last name, role, photo file in photos/, short 
 WORKSHOPS = [
     ('Notebook 1 · fMRI basics', 'From raw fMRI data to a signal you can read', 'Load a single-subject scan and work with its signal.'),
     ('Notebook 2 · decoding', 'From voxels to regions to a classifier', 'A task dataset of a person viewing faces and houses.'),
-    ('Interactive tutorial', 'Normative modelling: a visual story', 'An interactive walk-through to explore at your own pace.'),
+    ('Interactive tutorial', 'Normative modeling: a visual story', 'An interactive walk-through to explore at your own pace.'),
 ]
 
 # Parts and sessions. Each session: title, subtitle, guiding question, tag (a key of TAGS),
@@ -115,12 +115,12 @@ PARTS = [
              opt=[]),
     ]),
     ('Individual differences', [
-        dict(title='Mapping and Modelling Individual Differences I', short='Beyond the average', sub='Beyond the Average Patient', tag='Thomas',
+        dict(title='Mapping and Modeling Individual Differences I', short='Beyond the average', sub='Beyond the Average Patient', tag='Thomas',
              question='What does a difference between group averages tell us about any single patient?',
              core=[('Marquand et al. (2016)', 'Beyond lumping and splitting: a review of computational approaches for stratifying psychiatric disorders', 'Biological Psychiatry: Cognitive Neuroscience and Neuroimaging', ''),
                    ('Feczko et al. (2019)', 'The heterogeneity problem: approaches to identify psychiatric subtypes', 'Trends in Cognitive Sciences', '')],
              opt=[('Segal et al. (2023)', 'Regional, circuit and network heterogeneity of brain abnormalities in psychiatric disorders', 'Nature Neuroscience', '')]),
-        dict(title='Mapping and Modelling Individual Differences II', short='Variation to insight', sub='From Variation to Insight', tag='Thomas',
+        dict(title='Mapping and Modeling Individual Differences II', short='Variation to insight', sub='From Variation to Insight', tag='Thomas',
              question='How can variation between patients become information rather than noise?',
              core=[('Marquand, Rezek, Buitelaar & Beckmann (2016)', 'Understanding heterogeneity in clinical cohorts using normative models: beyond case-control studies', 'Biological Psychiatry', ''),
                    ('Wolfers et al. (2018)', 'Mapping the heterogeneous phenotype of schizophrenia and bipolar disorder using normative models', 'JAMA Psychiatry', '')],
@@ -149,24 +149,24 @@ PARTS = [
              opt=[('Drysdale et al. (2017)', 'Resting-state connectivity biomarkers define neurophysiological subtypes of depression', 'Nature Medicine', ''),
                   ('Dinga et al. (2019)', 'Evaluating the evidence for biotypes of depression: methodological replication and extension of Drysdale et al. (2017)', 'NeuroImage: Clinical', '')]),
     ]),
-    ('Normative modelling', [
-        dict(title='What Is Normative Modelling?', short='What is it?', sub='Charting the Healthy Brain', tag='Nitin',
+    ('Normative modeling', [
+        dict(title='What Is Normative Modeling?', short='What is it?', sub='Charting the Healthy Brain', tag='Nitin',
              question='What would a growth chart for the brain look like, and what is “normal”?',
              core=[('Marquand et al. (2019)', 'Conceptualizing mental disorders as deviations from normative functioning', 'Molecular Psychiatry', ''),
                    ('Bethlehem et al. (2022)', 'Brain charts for the human lifespan', 'Nature', '')],
              opt=[('Rutherford et al. (2022)', 'Charting brain growth and aging at high spatial precision', 'eLife', '')]),
-        dict(title='How to Do Normative Modelling I', short='Data & design', sub='Data, Cohorts & Design', tag='Nitin',
+        dict(title='How to Do Normative Modeling I', short='Data & design', sub='Data, Cohorts & Design', tag='Nitin',
              question='Which data does a normative model need, and who belongs in the reference group?',
              core=[('Rutherford et al. (2022)', 'The normative modeling framework for computational psychiatry', 'Nature Protocols', ''),
                    ('Bayer et al. (2022)', 'Site effects how-to and when: an overview of retrospective techniques to accommodate site effects in multi-site neuroimaging analyses', 'Frontiers in Neurology', '')],
              opt=[('Kia et al. (2020)', 'Hierarchical Bayesian regression for multi-site normative modeling of neuroimaging data', 'MICCAI 2020', '')]),
-        dict(title='How to Do Normative Modelling II', short='Building the model', sub='Building the Model', tag='Nitin',
+        dict(title='How to Do Normative Modeling II', short='Building the model', sub='Building the Model', tag='Nitin',
              question='How do we choose and check a model for the healthy range?',
              core=[('Fraza et al. (2021)', 'Warped Bayesian linear regression for normative modelling of big data', 'NeuroImage', ''),
                    ('Dinga et al. (2021)', 'Normative modeling of neuroimaging data using generalized additive models of location scale and shape', 'bioRxiv', '')],
              opt=[('Rigby & Stasinopoulos (2005)', 'Generalized additive models for location, scale and shape', 'Journal of the Royal Statistical Society: Series C', ''),
                   ('Ziegler et al. (2014)', 'Individualized Gaussian process-based prediction and detection of local and global gray matter abnormalities in elderly subjects', 'NeuroImage', '')]),
-        dict(title='How to Do Normative Modelling III', short='Deviations', sub='Deviations, Interpretation & Application', tag='Nitin',
+        dict(title='How to Do Normative Modeling III', short='Deviations', sub='Deviations, Interpretation & Application', tag='Nitin',
              question='What does it mean for one person to deviate from the norm, and what can we do with it?',
              core=[('Rutherford et al. (2023)', 'Evidence for embracing normative modeling', 'eLife', ''),
                    ('Di Biase et al. (2023)', 'Mapping human brain charts cross-sectionally and longitudinally', 'PNAS', '')],
