@@ -1,0 +1,20 @@
+# Slides and documents stay private: never publish them on a GitHub Pages site.
+*.pptx
+*.ppt
+*.key
+*.potx
+*.pdf
+*.docx
+*.doc
+*.odp
+slides/
+private/
+notes/
+quiz*/
+
+# system and editor files
+.DS_Store
+__pycache__/
+*.pyc
+.vscode/
+.idea/
