@@ -18,7 +18,7 @@ Open all / Close all buttons.
 # MHM Lab course page template
 
 A starting point for a course homepage in the lab's style, like
-[Influential Ideas in Neuroscience, Psychology & Machine Learning](https://mhm-lab.github.io/50-influential-ideas/).
+[Landmark Ideas in Neuroscience, Psychology & Machine Learning](https://mhm-lab.github.io/50-influential-ideas/).
 Each course gets its own repository on the MHM-lab GitHub, its own page at `https://mhm-lab.github.io/<slug>/`,
 and a short entry with a **Course homepage** button on the [Teaching page](https://mhm-lab.github.io/teaching/).
 
