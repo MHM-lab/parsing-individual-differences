@@ -84,8 +84,8 @@ def reads(s, kind, rs):
     out = ''
     for k, r in enumerate(rs, 1):
         rid = 'S%d·%s%d' % (s['n'], kind, k)
-        out += ("<li id='S%d-%s%d'><span class='rid'>%s</span><span>%s. %s. <em>%s</em> · <a href='%s'>find</a></span></li>"
-                % (s['n'], kind, k, rid, t(r[0]), t(r[1]), t(r[2]), html.escape(link(r))))
+        out += ("<li id='S%d-%s%d'><span class='rid' title='Session %d, %s paper %d'>%s</span><span>%s. %s. <em>%s</em> · <a href='%s'>find</a></span></li>"
+                % (s['n'], kind, k, s['n'], 'core' if kind == 'C' else 'optional', k, rid, t(r[0]), t(r[1]), t(r[2]), html.escape(link(r))))
     return "<ol class='reads'>%s</ol>" % out if out else '<p>None for this session.</p>'
 
 
