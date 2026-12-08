@@ -116,7 +116,7 @@ schedule = ("<div class='scroll'><table class='sched'><thead><tr><th>#</th><th>S
 speakers = ''
 if C.get('SPEAKERS'):
     for g, (first, last, role, img, bio) in C['SPEAKERS'].items():
-        lab = ('Lectures %s' if len(nums.get(g, [])) > 1 else 'Lecture %s') % ranges(nums.get(g, [])) if nums.get(g) else ''
+        lab = ('Sessions %s' if len(nums.get(g, [])) > 1 else 'Session %s') % ranges(nums.get(g, [])) if nums.get(g) else ''
         speakers += ("<div class='person'><img src='data:image/jpeg;base64,%s' alt='Photo of %s %s' width='84' height='84'><div>"
                      "<h3 class='name'><span class='first'>%s</span> <span class='last'>%s</span></h3>"
                      "<p class='role'>%s · <span class='who'><i style='background:%s'></i>%s</span></p><p>%s</p></div></div>"
