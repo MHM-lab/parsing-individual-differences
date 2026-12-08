@@ -13,7 +13,7 @@ SUBTITLE = 'Fourteen lectures, four speakers, one question: how different is eac
 LEAD = ('Two people can share a diagnosis and have very different brains. This seminar follows that idea '
         'from the clinic to the scanner, ending with normative modelling: reading each person against the '
         'healthy range instead of a group average.')
-META = 'Winter term · three weekends in November · Friedrich Schiller University Jena · taught by the MHM Lab'
+META = 'Winter term · weekly through the semester · Friedrich Schiller University Jena · taught by the MHM Lab'
 
 # Optional: the small growth-chart picture beside the title (True / False).
 HERO_FIGURE = True
@@ -34,9 +34,9 @@ OUTCOMES = [
 
 # Session format. FORMAT_TEXT is shown above the time bar; each block is (minutes, label).
 # Leave BLOCKS empty ([]) if the course has no fixed session rhythm (for example weekend blocks).
-FORMAT_TITLE = 'How the weekends work'
-FORMAT_TEXT = ('The seminar runs as block sessions over **three weekends in November**. '
-               'Each weekend mixes three kinds of session:')
+FORMAT_TITLE = 'How the sessions work'
+FORMAT_TEXT = ('The seminar runs **weekly through the semester**: fourteen sessions, one topic each. '
+               'Across the semester you meet three kinds of session:')
 BLOCKS = []
 FORMAT_STEPS = [  # (small label, bold title, description)
     ('Lectures', 'Talks', 'each lecture introduces one topic, with time for questions'),
@@ -49,18 +49,18 @@ FORMAT_NOTE = ('Slides are shown in the sessions and are not published online. '
 # Assessment: (component, what it involves)
 ASSESSMENT_INTRO = 'The course can be taken with or without a grade. If you want a grade, it is based on:'
 ASSESSMENT = [
-    ('Active participation', 'Contributing to discussions and hands-on workshops across the weekends'),
+    ('Active participation', 'Contributing to discussions and hands-on workshops across the semester'),
     ('Presentation', 'A presentation during the course'),
     ('Written reflection', 'A written reflection on what you have learned during the course'),
 ]
-ASSESSMENT_NOTE = 'Length, deadline and submission details are announced on the first weekend.'
+ASSESSMENT_NOTE = 'Length, deadline and submission details are announced in the first session.'
 
 # Optional extra section (for example a guide to the written assignment). Set to None to leave it out.
 EXTRA = {
     'id': 'prepare',
     'title': 'How to prepare',
     'pill': 'Prepare',  # short label for the menu at the top
-    'text': 'Three things make the weekends easier:',
+    'text': 'Three things help you get the most out of the sessions:',
     'items': [
         '**Session 3:** read Kay Redfield Jamison’s *An Unquiet Mind*, or at least its first part. The discussion builds on it.',
         '**Workshops:** bring a laptop that can run Python notebooks. Notebooks and setup steps are shared in class.',
