@@ -1,0 +1,31 @@
+# Replace the existing `parsing-individual-differences` entry in _data/courses.yml of the
+# mhm-lab.github.io repository with this one (it adds the `homepage:` line, which shows the
+# "Course homepage" button, and brings the text in line with the course page).
+# The other translations (*_zh, *_hi, *_es, *_fr) of the old entry describe three parts;
+# update or drop them so all languages match.
+
+- id: parsing-individual-differences
+  title: "Parsing Individual Differences in Brain Disorders"
+  homepage: "https://mhm-lab.github.io/parsing-individual-differences/"
+  when: "Winter term · three weekends in November"
+  when_de: "Wintersemester · drei Wochenenden im November"
+  teaser: >-
+    This course **introduces the foundations of individual-level inference in mental health**, with a
+    focus on normative modeling.
+  teaser_de: >-
+    Dieser Kurs **führt in die Grundlagen der Inferenz auf der Ebene des Individuums in der Forschung
+    zur psychischen Gesundheit ein**, mit Schwerpunkt auf normativer Modellierung.
+  details: >-
+    Fourteen lectures in five parts, from the clinical picture of bipolar disorder and schizophrenia and
+    a discussion of Kay Redfield Jamison's *An Unquiet Mind*, through structural and functional brain
+    biomarkers, to normative modeling and the lab's newest work. The weekends combine lectures,
+    discussions and hands-on Python workshops. For a grade: active participation, a presentation and a
+    written reflection. Course overview, schedule and readings:
+    [course homepage](https://mhm-lab.github.io/parsing-individual-differences/).
+  details_de: >-
+    Vierzehn Vorlesungen in fünf Teilen: vom klinischen Bild der bipolaren Störung und der Schizophrenie
+    und einer Diskussion von Kay Redfield Jamisons *An Unquiet Mind* über strukturelle und funktionelle
+    Biomarker des Gehirns bis zur normativen Modellierung und den neuesten Arbeiten des Labors. Die
+    Wochenenden verbinden Vorlesungen, Diskussionen und praktische Python-Workshops. Für eine Note:
+    aktive Teilnahme, ein Referat und eine schriftliche Reflexion. Kursüberblick, Ablauf und Literatur:
+    [Kurs-Homepage](https://mhm-lab.github.io/parsing-individual-differences/).

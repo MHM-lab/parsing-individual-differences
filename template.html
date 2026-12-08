@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · Mental Health Mapping Lab</title>
+<meta name="description" content="{{TITLE}}: course homepage. Mental Health Mapping Lab, Friedrich Schiller University Jena.">
+<meta name="theme-color" content="#3f6a2b">
+<link rel="icon" type="image/png" href="data:image/png;base64,{{LOGO}}">
+<style>
+
+
+:root{color-scheme:light dark;
+  --green:#4f7a37;--green-light:#74a155;--ink:light-dark(#1d1d1f,#eef1ec);--text:light-dark(#1d1d1f,#e3e7e0);--muted:light-dark(#6e7378,#a3aaa0);
+  --line:light-dark(#e6e8ea,#2c332a);--bg:light-dark(#ffffff,#121611);--tint:light-dark(#f1f6ee,#1b2419);--pill:light-dark(#f2f6ef,#1f2a1c);
+  --pillh:light-dark(#dfecd6,#2a3a25);--link:light-dark(#3f6a2b,#9cc47f);--foot:light-dark(#f6f7f8,#171b16);--card:light-dark(#ffffff,#161b15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration-color:rgba(79,122,55,.45);text-underline-offset:2px}a:hover{color:var(--green-light);text-decoration-color:currentColor}
+h1,h2,h3{color:var(--ink);line-height:1.2;text-wrap:balance}
+html{scroll-padding-top:5.5rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--green-light);outline-offset:2px;border-radius:6px}
+
+.skip{position:absolute;left:-999px;top:0;z-index:20;padding:.5rem .9rem;background:var(--green);color:#fff;border-radius:0 0 8px 0}.skip:focus{left:0}
+
+.header-bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(29,29,31,.05)}
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem;max-width:1100px;margin:0 auto;padding:.7rem 16px}
+.site-logo{display:flex;align-items:center;gap:.6rem;color:var(--ink);font-weight:700;text-decoration:none}
+.back{display:inline-flex;align-items:center;min-height:40px;padding:.4em 1em;border-radius:999px;background:var(--green);color:#fff;font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.back:hover{background:#3f6229;color:#fff}
+.back{flex:none}.site-logo{flex:1 1 auto;line-height:1.2}
+.site-header{flex-wrap:nowrap;gap:.75rem}
+@media (max-width:420px){.site-logo{gap:.4rem}.site-logo img{width:32px;height:auto}.site-logo span{font-size:.88rem}.back{font-size:.8rem;padding:.35em .75em}}
+
+
+.content{max-width:820px;margin:0 auto;padding:2.4rem 16px 4rem}
+h1{font-size:clamp(1.7rem,4.4vw,2.1rem);margin:0 0 .5em;letter-spacing:-.01em}
+.subtitle{margin:-.2rem 0 1rem;color:var(--green);font-size:1.15rem;font-weight:600}
+.lead{font-size:1.2rem;line-height:1.55;margin:0 0 1rem}
+.meta{color:var(--green);font-size:.85rem;font-weight:700;margin:0}
+.buttons{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 .5rem}
+.button{display:inline-flex;align-items:center;min-height:44px;padding:.55em 1.3em;border:1px solid var(--green);border-radius:999px;background:var(--green);color:#fff;font-weight:600;font-size:.9rem;text-decoration:none}
+.button:hover{background:#3f6229;color:#fff}.button.secondary{background:transparent;color:var(--link)}.button.secondary:hover{background:var(--green);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:.35rem;margin:1.6rem 0 0;padding:0;list-style:none}
+.pills a{display:inline-block;padding:.35em .85em;border-radius:999px;background:var(--pill);color:var(--ink);font-size:.86rem;font-weight:500;text-decoration:none}
+.pills a:hover{background:var(--pillh);color:var(--green)}
+
+
+.section-card{margin:1.25rem 0;padding:1.1rem 1.4rem 1.1rem;border:1px solid var(--line);border-left:4px solid var(--green-light);border-radius:10px;background:var(--card)}
+.section-card h2{margin:0 0 .5rem;font-size:1.2rem}
+.section-card h3{margin:1.1rem 0 .3rem;font-size:1rem}
+.section-card>:last-child{margin-bottom:0}.section-card ul,.section-card ol{padding-left:1.2rem}
+.first{margin-top:2.2rem}
+@media (max-width:600px){.section-card{padding:.9rem 1rem .9rem}}
+
+
+.section-card .arc{list-style:none;margin:.9rem 0 .6rem;padding:0;display:grid;gap:.5rem}
+.part{display:grid;grid-template-columns:11.5rem minmax(0,1fr);gap:.8rem;align-items:center;padding:.55rem .7rem;border-radius:8px;background:var(--tint)}
+.pl span{display:block;color:var(--green);font-size:.72rem;font-weight:700}.pl strong{display:block;color:var(--ink);font-size:.95rem;line-height:1.25}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;min-height:36px;padding:.25rem .7rem .25rem .3rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:.88rem;text-decoration:none}
+.chip b{display:inline-grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--c);color:#fff;font-size:.78rem}
+.chip:hover{border-color:var(--green-light);color:var(--green)}
+.part.last{background:color-mix(in srgb,var(--green-light) 22%,var(--tint))}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;color:var(--muted);font-size:.85rem;margin:.3rem 0 .8rem}
+.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem;vertical-align:-.05rem}
+@media (max-width:600px){.part{grid-template-columns:1fr;gap:.4rem}}
+
+
+.timebar{display:flex;gap:4px;margin:.9rem 0 .4rem;height:64px}
+.timebar div{display:flex;flex-direction:column;justify-content:center;padding:0 .8rem;border-radius:8px;color:#fff;font-size:.85rem;line-height:1.25}
+.timebar b{font-size:1.15rem}
+.blk{flex:var(--m);background:var(--green)}.blk.brk{background:var(--green-light);padding:0 .4rem!important;text-align:center}
+.timecap{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin:0 0 1rem}
+.steps{counter-reset:s;list-style:none;padding:0!important;margin:.6rem 0}
+.steps li{counter-increment:s;position:relative;padding:.6rem .8rem .6rem 3rem;margin:.45rem 0;background:var(--tint);border-radius:8px}
+.steps li::before{content:counter(s);position:absolute;left:.75rem;top:.65rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.steps small{display:block;color:var(--green);font-weight:700;font-size:.75rem}
+.note{margin:.9rem 0 0;padding:.8rem 1rem;border-left:4px solid var(--green-light);border-radius:6px;background:var(--tint);font-size:.95rem}
+@media (max-width:420px){.timebar div{padding:0 .5rem;font-size:.78rem}.timebar b{font-size:1rem}}
+
+
+table{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.95rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--green);font-size:.8rem}
+td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+@media (max-width:600px){td:first-child{white-space:normal}}
+
+
+.lecs-head{margin:2.4rem 0 .3rem;font-size:1.35rem}
+.lec{margin:.7rem 0;padding:0 1.2rem;border:1px solid var(--line);border-left:4px solid var(--green-light);border-radius:10px;background:var(--card)}
+.lec summary{display:flex;align-items:center;gap:.8rem;min-height:56px;padding:.7rem 0;cursor:pointer;list-style:none}
+.lec summary::-webkit-details-marker{display:none}
+.lec summary::after{content:"▸";color:var(--green);font-size:.9rem}.lec[open] summary::after{content:"▾"}
+.lec summary:hover .lt{color:var(--green)}
+.num{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;color:#fff;font-weight:700;font-size:.85rem}
+.lt{flex:1;font-weight:600;color:var(--ink);line-height:1.3}.lt small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
+.fld{font-size:.75rem;font-weight:700;white-space:nowrap}
+.lec .sub{color:var(--muted);font-style:italic;margin:.1rem 0 .5rem}
+.lec h3{margin:.9rem 0 .2rem;font-size:.85rem;color:var(--green)}
+.lec ul{margin:.2rem 0 1rem;padding-left:1.2rem;font-size:.95rem}
+.reads{list-style:none;margin:.2rem 0 .9rem;padding:0!important;font-size:.95rem}
+.reads li{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.5rem;padding:.3rem 0;border-bottom:1px dashed var(--line)}
+.reads li:last-child{border-bottom:0}
+.rid{align-self:start;justify-self:start;padding:.05em .5em;border-radius:999px;background:var(--pill);color:var(--green);font-size:.75rem;font-weight:700;white-space:nowrap}
+.reads li:target{background:var(--tint);border-radius:6px}
+.conn{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.2rem 0 1rem;font-size:.82rem}
+.conn>span{color:var(--muted);margin-right:.2rem}
+.mini{padding:.15em .6em;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none}
+.mini:hover{border-color:var(--green-light);color:var(--green)}
+.scroll{overflow-x:auto}
+.sched td:first-child{font-weight:700;color:var(--green);width:2rem}
+.sched td:nth-child(5),.sched td:nth-child(6),.sched th:nth-child(5),.sched th:nth-child(6){text-align:right;white-space:nowrap}
+.sched i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.35rem}
+.sched td:nth-child(3),.sched td:nth-child(4){white-space:nowrap;color:var(--muted);font-size:.85rem}
+.sched td:nth-child(2){white-space:normal;font-weight:600}
+.tiers{margin:.8rem 0 0;padding:.8rem 1rem;border-left:4px solid var(--green-light);border-radius:6px;background:var(--tint);font-size:.92rem}
+@media (max-width:600px){.sched td:nth-child(3),.sched th:nth-child(3){display:none}}
+@media (max-width:520px){.fld{display:none}.lec{padding:0 .9rem}.reads li{grid-template-columns:1fr;gap:.15rem}.sched td:nth-child(4),.sched th:nth-child(4){display:none}}
+
+
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.6rem;align-items:center}
+.top:not(:has(.chart)){display:block}
+.chart{background:light-dark(#e8ede6,#1a2018);border-radius:12px;padding:10px;margin:0}
+.chart svg{display:block;width:100%;height:auto}
+.chart figcaption{font-size:.78rem;color:var(--muted);padding:4px 4px 0;line-height:1.35}
+.b3{fill:var(--green);opacity:.10}.b2{fill:var(--green);opacity:.13}.b1{fill:var(--green);opacity:.18}
+.cl{fill:none;stroke:var(--green);stroke-width:1;opacity:.45}.cl.med{stroke-width:2.4;opacity:.95}
+.dots circle{fill:var(--ink);opacity:.3}.me{fill:#a8651f;stroke:var(--bg);stroke-width:3}.dev{stroke:#a8651f;stroke-width:2;stroke-dasharray:4 4}
+.lab{font-size:19px;font-weight:700;fill:var(--ink)}.tick{font-size:16px;fill:var(--muted)}.ax{stroke:var(--muted);opacity:.5}
+@media (max-width:680px){.top{grid-template-columns:1fr}.chart{max-width:420px}}
+.by{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.85rem;margin:.2rem 0 1rem}
+.by img,.person img{border-radius:50%;object-fit:cover;object-position:center 20%;background:light-dark(#e8ede6,#1a2018)}
+.ctl{display:flex;gap:.5rem;margin:.2rem 0 .4rem}
+.ctl button{font:inherit;font-size:.84rem;min-height:36px;padding:.3em .9em;border-radius:999px;border:1px solid var(--line);background:var(--pill);color:var(--ink);cursor:pointer}
+.ctl button:hover{background:var(--pillh)}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem 1.4rem}
+.person{display:flex;gap:.9rem;padding:.8rem 0;border-top:1px solid var(--line)}
+.person img{flex:0 0 84px;width:84px;height:84px}
+.person .name{margin:0;font-size:1rem}.name .first{font-weight:400;color:var(--muted)}.name .last{font-weight:700}
+.person .role{margin:.1rem 0 .3rem;color:var(--green);font-size:.8rem;font-weight:700}
+.who{color:var(--muted);font-weight:600;white-space:nowrap}.who i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.3rem}
+.person p:last-child{margin:0;font-size:.9rem;line-height:1.45}
+.ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-top:.6rem}
+.w{background:var(--tint);border-radius:8px;padding:.75rem .85rem;font-size:.9rem;color:var(--muted)}
+.w span{display:block;color:var(--green);font-size:.74rem;font-weight:700}
+.w strong{display:block;color:var(--ink);line-height:1.3;margin:.1rem 0 .3rem}
+@media (max-width:720px){.people,.ws{grid-template-columns:1fr}}
+.site-footer{padding:1.5rem 16px 2rem;border-top:1px solid var(--line);background:var(--foot);color:var(--muted);font-size:.85rem;text-align:center}
+.site-footer p{margin:.3rem 0}.site-footer a{color:var(--muted)}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#schedule">Skip to the schedule</a>
+<div class="header-bar">
+<header class="site-header">
+  <a class="site-logo" href="{{LAB}}/"><img src="data:image/png;base64,{{LOGO}}" alt="" width="40" height="33"><span>Mental Health Mapping</span></a>
+  <a class="back" href="{{LAB}}/teaching/#{{SLUG}}">← Teaching overview</a>
+</header>
+</div>
+<main class="content">
+<div class="top"><div>
+<h1>{{TITLE}}</h1>
+<p class="subtitle">{{SUBTITLE}}</p>
+<p class="lead">{{LEAD}}</p>
+<p class="meta">{{META}}</p>
+</div>{{FIGURE}}</div>
+<div class="buttons"><a class="button" href="#sessions-list">Sessions &amp; readings</a><a class="button secondary" href="#schedule">Schedule</a><a class="button secondary" href="#speakers">Speakers</a></div>
+<ul class="pills" aria-label="On this page">{{PILLS}}</ul>
+
+<section class="section-card first" id="about">
+<h2>About the course</h2>
+<p>{{ABOUT}}</p>
+<p>By the end of the course you will be able to:</p>
+<ul>{{OUTCOMES}}</ul>
+</section>
+
+<section class="section-card" id="arc">
+<h2>Course structure</h2>
+<ol class="arc">{{PARTS}}</ol>
+<div class="legend">{{LEGEND}}</div>
+</section>
+
+<section class="section-card" id="format">
+<h2>{{FORMAT_TITLE}}</h2>
+{{FORMAT}}
+</section>
+
+<section class="section-card" id="assessment">
+<h2>Assessment</h2>
+{{ASSESSMENT}}
+</section>
+{{EXTRA}}
+<section class="section-card" id="schedule">
+<h2>Schedule at a glance</h2>
+<p>Click a session to jump to its readings.</p>
+{{SCHEDULE}}
+<p class="tiers"><b>Core</b> readings (C) are for everyone, before the session. <b>Optional</b> readings (O) go deeper. Every reading has an ID, such as <b>S1·C1</b>, so you can refer to it in class. <a href="references.bib">Download all references (BibTeX)</a></p>
+</section>
+<h2 class="lecs-head" id="sessions-list">Sessions &amp; readings</h2>
+<p>Each session lists its guiding question and its readings.</p>
+<div class="ctl"><button type="button" id="openall">Open all</button><button type="button" id="closeall">Close all</button></div>
+{{SESSIONS}}
+{{SPEAKERS}}
+{{WORKSHOPS}}
+</main>
+<footer class="site-footer">
+  <p><a href="https://www.linkedin.com/in/thomas-wolfers-5b96694b/">LinkedIn</a> · <a href="https://bsky.app/profile/thomaswolfers.bsky.social">Bluesky</a> · <a href="https://scholar.google.com/citations?user=4f2rdMcAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://github.com/MHM-lab">GitHub</a></p>
+  <p>© 2026 Laboratory for Mental Health Mapping · <a href="{{LAB}}/values/">Values</a> · <a href="{{LAB}}/community/">Community</a> · <a href="{{LAB}}/impressum/">Impressum</a> · <a href="{{LAB}}/privacy_policy/">Privacy Policy</a></p>
+</footer>
+<script>
+{
+  const open = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === 'DETAILS') el.open = true; };
+  open(); window.addEventListener('hashchange', open);
+  const all = [...document.querySelectorAll('details.lec')];
+  document.getElementById('openall').addEventListener('click', () => all.forEach(d => d.open = true));
+  document.getElementById('closeall').addEventListener('click', () => all.forEach(d => d.open = false));
+}
+</script>
+</body>
+</html>
