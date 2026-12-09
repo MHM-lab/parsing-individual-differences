@@ -103,7 +103,7 @@ if E:
 pills = [('about', 'About'), ('arc', 'Structure'), ('format', 'Format'), ('assessment', 'Assessment')]
 if E: pills.append((E['id'], E.get('pill') or E['title']))
 pills += [('schedule', 'Schedule'), ('readings', 'Readings')]
-if get('SPEAKERS'): pills.append(('speakers', 'Speakers'))
+if get('SPEAKERS'): pills.append(('speakers', 'Speaker' if len(C['SPEAKERS']) == 1 else 'Speakers'))
 if get('WORKSHOPS'): pills.append(('hands-on', 'Hands-on'))
 pills = ''.join('<li><a href="#%s">%s</a></li>' % (a, t(b)) for a, b in pills)
 pills += '<li><a href="references.bib">All references (BibTeX)</a></li>'
@@ -161,13 +161,16 @@ speakers = ''
 if get('SPEAKERS'):
     for g, (first, last, role, img, bio) in C['SPEAKERS'].items():
         lab = ('%ss %s' if len(nums.get(g, [])) > 1 else '%s %s') % (WORD, ranges(nums.get(g, []))) if nums.get(g) else ''
+        if not lab and len(C['SPEAKERS']) == 1: lab = 'All %ss' % WORD.lower()
         speakers += ("<div class='person'><img src='data:image/jpeg;base64,%s' alt='Photo of %s %s' width='84' height='84'><div>"
                      "<h3 class='name'><span class='first'>%s</span> <span class='last'>%s</span></h3>"
                      "<p class='role'>%s · <span class='who'><i style='background:%s'></i>%s</span></p>%s</div></div>"
                      % (photo(img), t(first), t(last), t(first), t(last), t(role), TAGS.get(g, '#4f7a37'), lab, ('<p>%s</p>' % t(bio)) if bio else ''))
-    speakers = ("<section class='section-card' id='speakers'>\n<h2>Speakers</h2>\n<p>All speakers are members of the "
-                "<a href='%s/people/'>Laboratory for Mental Health Mapping</a>, Friedrich Schiller University Jena.</p>\n"
-                "<div class='people'>%s</div>\n</section>" % (LAB, speakers))
+    intro = t(get('SPEAKERS_INTRO', '')) or ("All speakers are members of the <a href='%s/people/'>Laboratory for Mental Health "
+                                            "Mapping</a>, Friedrich Schiller University Jena." % LAB)
+    title = 'Speaker' if len(C['SPEAKERS']) == 1 else 'Speakers'
+    speakers = ("<section class='section-card' id='speakers'>\n<h2>%s</h2>\n<p>%s</p>\n<div class='people'>%s</div>\n</section>"
+                % (title, intro, speakers))
 workshops = ''
 if get('WORKSHOPS'):
     workshops = ("<section class='section-card' id='hands-on'>\n<h2>Hands-on workshops</h2>\n<p>Alongside the lectures you work "
