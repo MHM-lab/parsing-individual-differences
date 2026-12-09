@@ -163,8 +163,8 @@ if get('SPEAKERS'):
         lab = ('%ss %s' if len(nums.get(g, [])) > 1 else '%s %s') % (WORD, ranges(nums.get(g, []))) if nums.get(g) else ''
         speakers += ("<div class='person'><img src='data:image/jpeg;base64,%s' alt='Photo of %s %s' width='84' height='84'><div>"
                      "<h3 class='name'><span class='first'>%s</span> <span class='last'>%s</span></h3>"
-                     "<p class='role'>%s · <span class='who'><i style='background:%s'></i>%s</span></p><p>%s</p></div></div>"
-                     % (photo(img), t(first), t(last), t(first), t(last), t(role), TAGS.get(g, '#4f7a37'), lab, t(bio)))
+                     "<p class='role'>%s · <span class='who'><i style='background:%s'></i>%s</span></p>%s</div></div>"
+                     % (photo(img), t(first), t(last), t(first), t(last), t(role), TAGS.get(g, '#4f7a37'), lab, ('<p>%s</p>' % t(bio)) if bio else ''))
     speakers = ("<section class='section-card' id='speakers'>\n<h2>Speakers</h2>\n<p>All speakers are members of the "
                 "<a href='%s/people/'>Laboratory for Mental Health Mapping</a>, Friedrich Schiller University Jena.</p>\n"
                 "<div class='people'>%s</div>\n</section>" % (LAB, speakers))

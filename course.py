@@ -81,19 +81,11 @@ EXTRA = {
 # Speakers. TAGS colours each session by its speaker; SPEAKERS adds the photos and short bios.
 TAG_LABEL = 'Speaker'   # column name in the schedule
 TAGS = {'Thomas': '#4f7a37', 'Mebin': '#2d6f8e', 'Athu': '#a8651f', 'Nitin': '#7b4a92'}
-SPEAKERS = {  # tag: (first name, last name, role, photo file in photos/, short bio)
-    'Thomas': ('Thomas', 'Wolfers', 'Principal Investigator', 'thomas.jpg',
-               'Leads the MHM Lab; develops machine-learning approaches to find individual-level factors in mental and '
-               'neurological disorders. PhD, Radboud University; research posts in the Netherlands, Norway and the UK.'),
-    'Mebin': ('Mebin Muhammed', 'Hamzakoya Sulaikha', 'PhD Candidate', 'mebin.jpg',
-              'Builds longitudinal normative models for neuroimaging and other modalities, drawing on dynamic modeling. '
-              'M.Tech, IIT Ropar.'),
-    'Athu': ('Atharva (Athu)', 'Kand', 'PhD Candidate', 'athu.jpg',
-             'Models how individual brain structure and function diverge over time, with stochastic, biologically '
-             'informed models of uncertainty. MSc Cognitive Neuroscience, Donders Institute.'),
-    'Nitin': ('Nitin', 'Sharma', 'PhD Candidate', 'nitin.jpg',
-              'Develops transferable conditional brain charts linking brain structure to Alzheimer’s progression; '
-              'domain adaptation for multi-site data. MSc Neural Information Processing, Tübingen.'),
+SPEAKERS = {  # tag: (first name, last name, role in the lab, photo file in photos/, short bio or '' for none)
+    'Thomas': ('Thomas', 'Wolfers', 'Principal Investigator', 'thomas.jpg', ''),
+    'Mebin': ('Mebin Muhammed', 'Hamzakoya Sulaikha', 'PhD Candidate', 'mebin.jpg', ''),
+    'Athu': ('Atharva (Athu)', 'Kand', 'PhD Candidate', 'athu.jpg', ''),
+    'Nitin': ('Nitin', 'Sharma', 'PhD Candidate', 'nitin.jpg', ''),
 }
 
 READINGS_INTRO = ('Each session lists its guiding question and its readings. **Core** readings are for everyone, before the '
