@@ -52,16 +52,14 @@ THREADS = [
 # Session format. FORMAT_TEXT is shown above the time bar; each block is (minutes, label).
 # Leave BLOCKS empty ([]) if the course has no fixed session rhythm (for example weekend blocks).
 FORMAT_TITLE = 'How the sessions work'
-FORMAT_TEXT = ('The course runs **weekly through the semester**: fourteen sessions, one topic each. '
-               'Across the semester you meet three kinds of session:')
+FORMAT_TEXT = 'Three kinds of session, one topic each week:'
 BLOCKS = []
 FORMAT_STEPS = [  # (small label, bold title, description)
     ('Lectures', 'Talks', 'each lecture introduces one topic, with time for questions'),
     ('Discussion', 'Lived experience and papers', 'the discussion of *An Unquiet Mind* (session 3) and student-led discussions of research papers'),
-    ('Hands-on', 'Python workshops', 'you work with real brain data in notebooks; no prior neuroimaging experience is needed'),
+    ('Hands-on', 'Python workshops', 'you work with real brain data in notebooks, and no prior neuroimaging experience is needed'),
 ]
-FORMAT_NOTE = ('Slides are shown in the sessions and are not published online. '
-               'Come prepared by reading the core readings for each session.')
+FORMAT_NOTE = 'Slides are shown in the sessions and are not published online.'
 
 # Assessment: (component, what it involves)
 ASSESSMENT_INTRO = 'The course can be taken with or without a grade. The grade is **pass or fail**, based on:'
@@ -76,7 +74,8 @@ ASSESSMENT_NOTE = 'Length, deadline and submission details are announced in the 
 EXTRA = {
     'id': 'prepare',
     'title': 'How to prepare',
-    'pill': 'Prepare',  # short label for the menu at the top
+    'pill': 'Prepare',
+    'in': 'format',     # shown inside "How the sessions work" ('format'), inside 'assessment', or as its own card (leave out)
     'text': 'Three things help you get the most out of the sessions:',
     'items': [
         '**Session 3:** read Kay Redfield Jamison’s *An Unquiet Mind*, or at least its first part. The discussion builds on it.',

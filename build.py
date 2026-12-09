@@ -97,12 +97,15 @@ for E in EXTRAS:
             t(h1), t(h2), ''.join('<tr><td>%s</td><td>%s</td></tr>' % (t(a), t(b)) for a, b in E['table']))
     if E.get('after'):
         body += '<p>%s</p>' % t(E['after'])
-    extra += "\n<section class='section-card' id='%s'>\n<h2>%s</h2>\n%s\n</section>\n" % (html.escape(E['id']), t(E['title']), body)
+    sub = "<h3 id='%s'>%s</h3>%s" % (html.escape(E['id']), t(E['title']), body)
+    if E.get('in') == 'assessment': ass += sub
+    elif E.get('in') == 'format': fmt += sub
+    else: extra += "\n<section class='section-card' id='%s'>\n<h2>%s</h2>\n%s\n</section>\n" % (html.escape(E['id']), t(E['title']), body)
 
 # Menu at the top
-pills = [('about', 'About'), ('arc', 'Structure'), ('format', 'Format'), ('assessment', 'Assessment')]
-pills += [(E['id'], E.get('pill') or E['title']) for E in EXTRAS]
-pills += [('schedule', 'Schedule'), ('readings', 'Readings')]
+pills = [('about', 'About'), ('arc', 'Structure'), ('format', 'Sessions'), ('assessment', 'Assessment')]
+pills += [(E['id'], E.get('pill') or E['title']) for E in EXTRAS if E.get('in') not in ('format', 'assessment')]
+pills += [('readings', 'Readings')]
 if get('SPEAKERS'): pills.append(('speakers', 'Speaker' if len(C['SPEAKERS']) == 1 else 'Speakers'))
 if get('WORKSHOPS'): pills.append(('hands-on', 'Hands-on'))
 pills = ''.join('<li><a href="#%s">%s</a></li>' % (a, t(b)) for a, b in pills)
@@ -141,7 +144,6 @@ for k, (pname, ss) in enumerate(C['PARTS'], 1):
         body += reads(s, 'C', s['core']) if s['core'] else ''
         if s['opt']:
             body += "<details><summary>Optional readings (%d)</summary>%s</details>" % (len(s['opt']), reads(s, 'O', s['opt']))
-        body += by
         tag = "<span class='fld' style='color:%s'>%s</span>" % (col(s), t(s['tag'])) if s.get('tag') else ''
         lects += ("<article class='lec' id='%s-%d' style='border-left-color:%s'><header><span class='num' style='background:%s'>%d</span>"
                   "<h4>%s</h4>%s</header>%s</article>\n" % (ANCHOR, s['n'], col(s), col(s), s['n'], t(s['title']), tag, body))
