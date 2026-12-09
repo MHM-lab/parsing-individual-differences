@@ -14,6 +14,16 @@ LEAD = ('Two people can share a diagnosis and have very different brains. This c
         'from the clinic to the scanner, building up to normative modeling: reading each person against the '
         'healthy range instead of a group average.')
 META = 'Winter term · weekly through the semester · Friedrich Schiller University Jena · taught by the MHM Lab'
+TEACHING_ID = 'parsing-individual-differences'   # the course's id on the lab Teaching page
+SESSION_WORD = 'Session'                         # 'Session' or 'Lecture'; reading IDs become S1·C1 or L1·C1
+
+# Key facts shown as four boxes under the title: (label, value)
+FACTS = [
+    ('Sessions', '14, weekly, one topic each'),
+    ('Format', 'Lectures, discussions and Python workshops'),
+    ('Preparation', 'Read the core readings'),
+    ('Grade', 'Participation, a presentation and a written reflection'),
+]
 
 # Optional: the small growth-chart picture beside the title (True / False).
 HERO_FIGURE = True
@@ -86,6 +96,10 @@ SPEAKERS = {  # tag: (first name, last name, role, photo file in photos/, short 
               'domain adaptation for multi-site data. MSc Neural Information Processing, Tübingen.'),
 }
 
+READINGS_INTRO = ('Each session lists its guiding question and its readings. **Core** readings are for everyone, before the '
+                  'session. **Optional** readings go deeper.')
+READING_ID_USE = 'Use them to refer to papers in class.'
+
 # Hands-on workshops: (small label, title, one line). Keep it to what students need, not what the notebooks teach.
 WORKSHOPS = [
     ('Notebook 1 · fMRI basics', 'From raw fMRI data to a signal you can read', 'Load a single-subject scan and work with its signal.'),
@@ -94,89 +108,90 @@ WORKSHOPS = [
 ]
 
 # Parts and sessions. Each session: title, subtitle, guiding question, tag (a key of TAGS),
-# core and optional readings. A reading: (citation, title, journal, link). Leave the link '' to search Google Scholar.
+# core and optional readings. A reading: (citation, title, journal, link, note). Leave the link '' to search Google Scholar;
+# the note (one line on what the paper does) is optional.
 # Optional per session: about='one short line shown above the guiding question'.
 PARTS = [
     ('Why the brain?', [
         dict(title='Introduction', short='Why the brain?', sub='Why Psychiatry Needs the Brain', tag='Thomas',
              question='What could brain measurements add to how psychiatric disorders are diagnosed today?',
-             core=[('Insel & Cuthbert (2015)', 'Brain disorders? Precisely', 'Science', ''),
-                   ('Kapur, Phillips & Insel (2012)', 'Why has it taken so long for biological psychiatry to develop clinical tests and what to do about it?', 'Molecular Psychiatry', '')],
+             core=[('Insel & Cuthbert (2015)', 'Brain disorders? Precisely', 'Science', '', 'Argues that precise diagnosis in psychiatry needs dimensions grounded in brain and behaviour.'),
+                   ('Kapur, Phillips & Insel (2012)', 'Why has it taken so long for biological psychiatry to develop clinical tests and what to do about it?', 'Molecular Psychiatry', '', 'Asks why biological psychiatry still has no clinical tests and proposes ways forward.')],
              opt=[('Insel et al. (2010)', 'Research Domain Criteria (RDoC): toward a new classification framework for research on mental disorders', 'American Journal of Psychiatry', ''),
                   ('Kotov et al. (2017)', 'The Hierarchical Taxonomy of Psychopathology (HiTOP): a dimensional alternative to traditional nosologies', 'Journal of Abnormal Psychology', '')]),
         dict(title='Bipolar Disorder & Schizophrenia', short='Clinical portrait', sub='A Clinical Portrait', tag='Thomas',
              question='How do the two disorders present, and how alike are patients who share a label?',
-             core=[('Grande, Berk, Birmaher & Vieta (2016)', 'Bipolar disorder', 'The Lancet', ''),
-                   ('Jauhar, Johnstone & McKenna (2022)', 'Schizophrenia', 'The Lancet', '')],
+             core=[('Grande, Berk, Birmaher & Vieta (2016)', 'Bipolar disorder', 'The Lancet', '', 'Overview of the presentation, course, causes and treatment of bipolar disorder.'),
+                   ('Jauhar, Johnstone & McKenna (2022)', 'Schizophrenia', 'The Lancet', '', 'Overview of the clinical picture, causes and treatment of schizophrenia.')],
              opt=[('McCutcheon, Reis Marques & Howes (2020)', 'Schizophrenia: an overview', 'JAMA Psychiatry', '')]),
         dict(title='Discussion: An Unquiet Mind', short='An Unquiet Mind', sub='Hearing Illness from the Inside', tag='Thomas',
              question='What does lived experience tell us that a diagnosis, or a scan, cannot?',
-             core=[('Jamison (1995)', 'An Unquiet Mind: A Memoir of Moods and Madness', 'Alfred A. Knopf (book)', '')],
+             core=[('Jamison (1995)', 'An Unquiet Mind: A Memoir of Moods and Madness', 'Alfred A. Knopf (book)', '', 'A psychologist’s memoir of living with bipolar disorder.')],
              opt=[]),
     ]),
     ('Individual differences', [
         dict(title='Mapping and Modeling Individual Differences I', short='Beyond the average', sub='Beyond the Average Patient', tag='Thomas',
              question='What does a difference between group averages tell us about any single patient?',
-             core=[('Marquand et al. (2016)', 'Beyond lumping and splitting: a review of computational approaches for stratifying psychiatric disorders', 'Biological Psychiatry: Cognitive Neuroscience and Neuroimaging', ''),
-                   ('Feczko et al. (2019)', 'The heterogeneity problem: approaches to identify psychiatric subtypes', 'Trends in Cognitive Sciences', '')],
+             core=[('Marquand et al. (2016)', 'Beyond lumping and splitting: a review of computational approaches for stratifying psychiatric disorders', 'Biological Psychiatry: Cognitive Neuroscience and Neuroimaging', '', 'Reviews computational methods for finding subgroups within psychiatric disorders.'),
+                   ('Feczko et al. (2019)', 'The heterogeneity problem: approaches to identify psychiatric subtypes', 'Trends in Cognitive Sciences', '', 'Explains why patient groups are heterogeneous and how subtypes can be identified.')],
              opt=[('Segal et al. (2023)', 'Regional, circuit and network heterogeneity of brain abnormalities in psychiatric disorders', 'Nature Neuroscience', '')]),
         dict(title='Mapping and Modeling Individual Differences II', short='Variation to insight', sub='From Variation to Insight', tag='Thomas',
              question='How can variation between patients become information rather than noise?',
-             core=[('Marquand, Rezek, Buitelaar & Beckmann (2016)', 'Understanding heterogeneity in clinical cohorts using normative models: beyond case-control studies', 'Biological Psychiatry', ''),
-                   ('Wolfers et al. (2018)', 'Mapping the heterogeneous phenotype of schizophrenia and bipolar disorder using normative models', 'JAMA Psychiatry', '')],
+             core=[('Marquand, Rezek, Buitelaar & Beckmann (2016)', 'Understanding heterogeneity in clinical cohorts using normative models: beyond case-control studies', 'Biological Psychiatry', '', 'Introduces normative modeling as an alternative to case–control comparisons.'),
+                   ('Wolfers et al. (2018)', 'Mapping the heterogeneous phenotype of schizophrenia and bipolar disorder using normative models', 'JAMA Psychiatry', '', 'Shows that people with the same diagnosis deviate from the norm in very different brain regions.')],
              opt=[('Wolfers et al. (2020)', 'Individual differences v. the average patient: mapping the heterogeneity in ADHD using normative models', 'Psychological Medicine', '')]),
     ]),
     ('Brain biomarkers', [
         dict(title='What Is a Structural Brain Biomarker? I', short='Structural I', sub='Reading the Brain’s Architecture', tag='Mebin',
              question='What does structural MRI measure, and what turns a measurement into a biomarker?',
-             core=[('Fischl (2012)', 'FreeSurfer', 'NeuroImage', ''),
-                   ('van Erp et al. (2018)', 'Cortical brain abnormalities in 4474 individuals with schizophrenia and 5098 control subjects via the Enhancing Neuro Imaging Genetics Through Meta Analysis (ENIGMA) Consortium', 'Biological Psychiatry', '')],
+             core=[('Fischl (2012)', 'FreeSurfer', 'NeuroImage', '', 'Describes FreeSurfer, widely used software for measuring brain structure from MRI.'),
+                   ('van Erp et al. (2018)', 'Cortical brain abnormalities in 4474 individuals with schizophrenia and 5098 control subjects via the Enhancing Neuro Imaging Genetics Through Meta Analysis (ENIGMA) Consortium', 'Biological Psychiatry', '', 'Maps cortical thickness and surface area in schizophrenia across thousands of people.')],
              opt=[('Hibar et al. (2018)', 'Cortical abnormalities in bipolar disorder: an MRI analysis of 6503 individuals from the ENIGMA Bipolar Disorder Working Group', 'Molecular Psychiatry', '')]),
         dict(title='What Is a Structural Brain Biomarker? II', short='Structural II', sub='From Scans to Signals', tag='Mebin',
              question='What can go wrong between a raw scan and a number you can analyse?',
-             core=[('Marek et al. (2022)', 'Reproducible brain-wide association studies require thousands of individuals', 'Nature', ''),
-                   ('Fortin et al. (2018)', 'Harmonization of cortical thickness measurements across scanners and sites', 'NeuroImage', '')],
+             core=[('Marek et al. (2022)', 'Reproducible brain-wide association studies require thousands of individuals', 'Nature', '', 'Tests how many participants brain-wide association studies need to be reproducible.'),
+                   ('Fortin et al. (2018)', 'Harmonization of cortical thickness measurements across scanners and sites', 'NeuroImage', '', 'Removes scanner and site differences from cortical thickness data with ComBat.')],
              opt=[('Rosen et al. (2018)', 'Quantitative assessment of structural image quality', 'NeuroImage', '')]),
         dict(title='What Is a Functional Brain Biomarker? I', short='Functional I', sub='The Brain in Action', tag='Athu',
              question='What does fMRI actually measure, and what can it not tell us?',
-             core=[('Logothetis (2008)', 'What we can do and what we cannot do with fMRI', 'Nature', ''),
-                   ('Biswal, Yetkin, Haughton & Hyde (1995)', 'Functional connectivity in the motor cortex of resting human brain using echo-planar MRI', 'Magnetic Resonance in Medicine', '')],
+             core=[('Logothetis (2008)', 'What we can do and what we cannot do with fMRI', 'Nature', '', 'Explains what the fMRI signal reflects and where its limits lie.'),
+                   ('Biswal, Yetkin, Haughton & Hyde (1995)', 'Functional connectivity in the motor cortex of resting human brain using echo-planar MRI', 'Magnetic Resonance in Medicine', '', 'The first report of coordinated activity in the resting human brain.')],
              opt=[('Haxby et al. (2001)', 'Distributed and overlapping representations of faces and objects in ventral temporal cortex', 'Science', '')]),
         dict(title='What Is a Functional Brain Biomarker? II', short='Functional II', sub='Networks, Connectivity & Clinical Promise', tag='Athu',
              question='Can patterns of brain connectivity identify individuals, and do they hold up clinically?',
-             core=[('Finn et al. (2015)', 'Functional connectome fingerprinting: identifying individuals using patterns of brain connectivity', 'Nature Neuroscience', ''),
-                   ('Woo, Chang, Lindquist & Wager (2017)', 'Building better biomarkers: brain models in translational neuroimaging', 'Nature Neuroscience', '')],
+             core=[('Finn et al. (2015)', 'Functional connectome fingerprinting: identifying individuals using patterns of brain connectivity', 'Nature Neuroscience', '', 'Shows that a person’s connectivity pattern can identify them like a fingerprint.'),
+                   ('Woo, Chang, Lindquist & Wager (2017)', 'Building better biomarkers: brain models in translational neuroimaging', 'Nature Neuroscience', '', 'Sets out how to build and test brain-based predictive models for clinical use.')],
              opt=[('Drysdale et al. (2017)', 'Resting-state connectivity biomarkers define neurophysiological subtypes of depression', 'Nature Medicine', ''),
                   ('Dinga et al. (2019)', 'Evaluating the evidence for biotypes of depression: methodological replication and extension of Drysdale et al. (2017)', 'NeuroImage: Clinical', '')]),
     ]),
     ('Normative modeling', [
         dict(title='What Is Normative Modeling?', short='What is it?', sub='Charting the Healthy Brain', tag='Nitin',
              question='What would a growth chart for the brain look like, and what is “normal”?',
-             core=[('Marquand et al. (2019)', 'Conceptualizing mental disorders as deviations from normative functioning', 'Molecular Psychiatry', ''),
-                   ('Bethlehem et al. (2022)', 'Brain charts for the human lifespan', 'Nature', '')],
+             core=[('Marquand et al. (2019)', 'Conceptualizing mental disorders as deviations from normative functioning', 'Molecular Psychiatry', '', 'Frames mental disorders as deviations from a normative range.'),
+                   ('Bethlehem et al. (2022)', 'Brain charts for the human lifespan', 'Nature', '', 'Builds reference charts of brain structure across the lifespan from over 100,000 scans.')],
              opt=[('Rutherford et al. (2022)', 'Charting brain growth and aging at high spatial precision', 'eLife', '')]),
         dict(title='How to Do Normative Modeling I', short='Data & design', sub='Data, Cohorts & Design', tag='Nitin',
              question='Which data does a normative model need, and who belongs in the reference group?',
-             core=[('Rutherford et al. (2022)', 'The normative modeling framework for computational psychiatry', 'Nature Protocols', ''),
-                   ('Bayer et al. (2022)', 'Site effects how-to and when: an overview of retrospective techniques to accommodate site effects in multi-site neuroimaging analyses', 'Frontiers in Neurology', '')],
+             core=[('Rutherford et al. (2022)', 'The normative modeling framework for computational psychiatry', 'Nature Protocols', '', 'A step-by-step protocol for building normative models.'),
+                   ('Bayer et al. (2022)', 'Site effects how-to and when: an overview of retrospective techniques to accommodate site effects in multi-site neuroimaging analyses', 'Frontiers in Neurology', '', 'Compares methods for handling site effects in multi-site imaging data.')],
              opt=[('Kia et al. (2020)', 'Hierarchical Bayesian regression for multi-site normative modeling of neuroimaging data', 'MICCAI 2020', '')]),
         dict(title='How to Do Normative Modeling II', short='Building the model', sub='Building the Model', tag='Nitin',
              question='How do we choose and check a model for the healthy range?',
-             core=[('Fraza et al. (2021)', 'Warped Bayesian linear regression for normative modelling of big data', 'NeuroImage', ''),
-                   ('Dinga et al. (2021)', 'Normative modeling of neuroimaging data using generalized additive models of location scale and shape', 'bioRxiv', '')],
+             core=[('Fraza et al. (2021)', 'Warped Bayesian linear regression for normative modelling of big data', 'NeuroImage', '', 'A fast normative model for large datasets that handles non-Gaussian data.'),
+                   ('Dinga et al. (2021)', 'Normative modeling of neuroimaging data using generalized additive models of location scale and shape', 'bioRxiv', '', 'Models the full distribution of brain measures, not only the mean.')],
              opt=[('Rigby & Stasinopoulos (2005)', 'Generalized additive models for location, scale and shape', 'Journal of the Royal Statistical Society: Series C', ''),
                   ('Ziegler et al. (2014)', 'Individualized Gaussian process-based prediction and detection of local and global gray matter abnormalities in elderly subjects', 'NeuroImage', '')]),
         dict(title='How to Do Normative Modeling III', short='Deviations', sub='Deviations, Interpretation & Application', tag='Nitin',
              question='What does it mean for one person to deviate from the norm, and what can we do with it?',
-             core=[('Rutherford et al. (2023)', 'Evidence for embracing normative modeling', 'eLife', ''),
-                   ('Di Biase et al. (2023)', 'Mapping human brain charts cross-sectionally and longitudinally', 'PNAS', '')],
+             core=[('Rutherford et al. (2023)', 'Evidence for embracing normative modeling', 'eLife', '', 'Compares normative deviations with raw brain data across several benchmark tasks.'),
+                   ('Di Biase et al. (2023)', 'Mapping human brain charts cross-sectionally and longitudinally', 'PNAS', '', 'Tests whether charts built from single scans capture how individuals change over time.')],
              opt=[]),
     ]),
     ('Frontiers', [
         dict(title='The Newest Work from the Lab', short='Newest lab work', sub='Frontiers in Precision Psychiatry', tag='Thomas',
              about='A tour of current lab projects and where precision psychiatry goes next.',
              question='Where is precision psychiatry heading next?',
-             core=[('Sharma et al. (2026)', 'Transferable conditional brain charts link cortico-subcortical structure to Alzheimer’s disease progression', 'arXiv', '')],
+             core=[('Sharma et al. (2026)', 'Transferable conditional brain charts link cortico-subcortical structure to Alzheimer’s disease progression', 'arXiv', '', 'Brain charts that transfer across datasets and link brain structure to Alzheimer’s progression.')],
              opt=[]),
     ]),
 ]

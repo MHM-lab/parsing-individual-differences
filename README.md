@@ -7,7 +7,16 @@ Live at **https://mhm-lab.github.io/parsing-individual-differences/** and linked
 Built from the MHM Lab course template. To update: edit `course.py`, run `python3 build.py`, commit and push.
 Slides, notebooks and lecture notes are **not** published here.
 
-Additions to the template for this course (all optional settings in `course.py`):
+The template is shared with [Landmark Ideas](https://github.com/MHM-lab/50-influential-ideas): both course pages use the
+same `build.py` and `template.html`, so they look and read alike (key facts, about, structure, format, assessment,
+schedule, sessions with readings always visible, optional readings folded, a button back to the Teaching page).
+When you change the template, copy `build.py` and `template.html` to the other course too.
+
+Settings shared by both courses: `FACTS` (four key facts under the title), `SESSION_WORD` (Session or Lecture),
+`TEACHING_ID`, `THREADS` (ideas that run through several sessions), an optional one-line note per reading, and an
+`EXTRA` section with a list and/or a two-column table.
+
+Additions used by this course (all optional settings in `course.py`):
 `HERO_FIGURE` (small growth chart beside the title), `FORMAT_TITLE`, `TAG_LABEL` with `TAGS` used for
 speakers, `SPEAKERS` (photos in `photos/`, shown in a Speakers section and in each session),
 `WORKSHOPS` (Hands-on section), an optional `about` line per session, *italic* text, and

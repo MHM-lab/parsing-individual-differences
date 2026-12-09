@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{TITLE}} · Mental Health Mapping Lab</title>
-<meta name="description" content="{{TITLE}}: course homepage. Mental Health Mapping Lab, Friedrich Schiller University Jena.">
+<title>{{PLAIN_TITLE}} · Mental Health Mapping Lab</title>
+<meta name="description" content="{{PLAIN_TITLE}}: course homepage. Mental Health Mapping Lab, Friedrich Schiller University Jena.">
 <meta name="theme-color" content="#3f6a2b">
 <link rel="icon" type="image/png" href="data:image/png;base64,{{LOGO}}">
 <style>
@@ -89,27 +89,6 @@ td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
 @media (max-width:600px){td:first-child{white-space:normal}}
 
 
-.lecs-head{margin:2.4rem 0 .3rem;font-size:1.35rem}
-.lec{margin:.7rem 0;padding:0 1.2rem;border:1px solid var(--line);border-left:4px solid var(--green-light);border-radius:10px;background:var(--card)}
-.lec summary{display:flex;align-items:center;gap:.8rem;min-height:56px;padding:.7rem 0;cursor:pointer;list-style:none}
-.lec summary::-webkit-details-marker{display:none}
-.lec summary::after{content:"▸";color:var(--green);font-size:.9rem}.lec[open] summary::after{content:"▾"}
-.lec summary:hover .lt{color:var(--green)}
-.num{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;color:#fff;font-weight:700;font-size:.85rem}
-.lt{flex:1;font-weight:600;color:var(--ink);line-height:1.3}.lt small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
-.fld{font-size:.75rem;font-weight:700;white-space:nowrap}
-.lec .sub{color:var(--muted);font-style:italic;margin:.1rem 0 .5rem}
-.lec h3{margin:.9rem 0 .2rem;font-size:.85rem;color:var(--green)}
-.lec ul{margin:.2rem 0 1rem;padding-left:1.2rem;font-size:.95rem}
-.reads{list-style:none;margin:.2rem 0 .9rem;padding:0!important;font-size:.95rem}
-.reads li{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.5rem;padding:.3rem 0;border-bottom:1px dashed var(--line)}
-.reads li:last-child{border-bottom:0}
-.rid{align-self:start;justify-self:start;padding:.05em .5em;border-radius:999px;background:var(--pill);color:var(--green);font-size:.75rem;font-weight:700;white-space:nowrap}
-.reads li:target{background:var(--tint);border-radius:6px}
-.conn{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.2rem 0 1rem;font-size:.82rem}
-.conn>span{color:var(--muted);margin-right:.2rem}
-.mini{padding:.15em .6em;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none}
-.mini:hover{border-color:var(--green-light);color:var(--green)}
 .scroll{overflow-x:auto}
 .sched td:first-child{font-weight:700;color:var(--green);width:2rem}
 .sched td:nth-child(5),.sched td:nth-child(6),.sched th:nth-child(5),.sched th:nth-child(6){text-align:right;white-space:nowrap}
@@ -151,24 +130,62 @@ td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
 .site-footer{padding:1.5rem 16px 2rem;border-top:1px solid var(--line);background:var(--foot);color:var(--muted);font-size:.85rem;text-align:center}
 .site-footer p{margin:.3rem 0}.site-footer a{color:var(--muted)}
 
+
+/* key facts strip */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 .4rem;padding:0;list-style:none}
+.facts li{padding:.75rem .8rem;border-radius:10px;background:var(--tint)}
+.facts b{display:block;color:var(--green);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.facts span{display:block;font-size:.95rem;line-height:1.35;margin-top:.15rem}
+@media (max-width:700px){.facts{grid-template-columns:1fr 1fr}}
+/* threads */
+.threads{list-style:none;padding:0!important;margin:.3rem 0 0}
+.threads li{padding:.35rem 0;border-top:1px dashed var(--line);font-size:.93rem}
+.tn{display:inline-flex;gap:.25rem;margin-left:.3rem}
+/* readings */
+.lecs-head{margin:2.4rem 0 .3rem;font-size:1.35rem}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;padding:.6rem .8rem;border-radius:8px;background:var(--tint);font-size:.9rem}
+.key>b{color:var(--green)}.key .rid{background:var(--card)}
+.key>span{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+.parthead{display:flex;align-items:baseline;gap:.6rem;margin:1.8rem 0 .5rem;font-size:1.05rem}
+.parthead span{color:var(--green);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lec{margin:.6rem 0;padding:.8rem 1.1rem .6rem;border:1px solid var(--line);border-left:4px solid var(--green-light);border-radius:10px;background:var(--card)}
+.lec header{display:flex;align-items:center;gap:.7rem}
+.lec h4{flex:1;margin:0;font-size:1.04rem;color:var(--ink);line-height:1.3}
+.num{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;color:#fff;font-weight:700;font-size:.85rem}
+.fld{font-size:.75rem;font-weight:700;white-space:nowrap}
+.lec .sub{color:var(--muted);font-style:italic;margin:.45rem 0 .2rem}
+.lec .q{margin:.35rem 0 .3rem;font-size:.95rem}
+.lec p{margin:.4rem 0}
+.reads{list-style:none;margin:.5rem 0 .2rem;padding:0!important;font-size:.93rem}
+.reads li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:.5rem;padding:.4rem 0;border-top:1px dashed var(--line)}
+.reads li:target{background:var(--tint);border-radius:6px}
+.reads b{color:var(--ink)}.reads em{color:var(--muted);font-size:.86rem}
+.what{display:inline-block;margin-top:.15rem;color:var(--text)}
+.rid{align-self:start;justify-self:start;padding:.05em .5em;border-radius:999px;background:var(--pill);color:var(--green);font-size:.75rem;font-weight:700;white-space:nowrap}
+.lec details{margin:.1rem 0 .3rem}
+.lec summary{cursor:pointer;color:var(--green);font-size:.86rem;font-weight:600;padding:.3rem 0}
+.mini{padding:.1em .55em;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.8rem}
+.mini:hover{border-color:var(--green-light);color:var(--green)}
+.backrow{margin:2.2rem 0 0}
+@media (max-width:520px){.fld{display:none}.lec{padding:.75rem .9rem .5rem}.reads li{grid-template-columns:1fr;gap:.15rem}}
 </style>
 </head>
 <body>
-<a class="skip" href="#schedule">Skip to the schedule</a>
+<a class="skip" href="#readings">Skip to the readings</a>
 <div class="header-bar">
 <header class="site-header">
   <a class="site-logo" href="{{LAB}}/"><img src="data:image/png;base64,{{LOGO}}" alt="" width="40" height="33"><span>Mental Health Mapping</span></a>
-  <a class="back" href="{{LAB}}/teaching/#{{SLUG}}">← Teaching overview</a>
+  <a class="back" href="{{LAB}}/teaching/#{{TEACHING_ID}}">← Teaching overview</a>
 </header>
 </div>
 <main class="content">
 <div class="top"><div>
 <h1>{{TITLE}}</h1>
-<p class="subtitle">{{SUBTITLE}}</p>
+{{SUBTITLE}}
 <p class="lead">{{LEAD}}</p>
 <p class="meta">{{META}}</p>
 </div>{{FIGURE}}</div>
-<div class="buttons"><a class="button" href="#sessions-list">Sessions &amp; readings</a><a class="button secondary" href="#schedule">Schedule</a><a class="button secondary" href="#speakers">Speakers</a></div>
+{{FACTS}}
 <ul class="pills" aria-label="On this page">{{PILLS}}</ul>
 
 <section class="section-card first" id="about">
@@ -182,6 +199,7 @@ td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
 <h2>Course structure</h2>
 <ol class="arc">{{PARTS}}</ol>
 <div class="legend">{{LEGEND}}</div>
+{{THREADS}}
 </section>
 
 <section class="section-card" id="format">
@@ -196,16 +214,17 @@ td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
 {{EXTRA}}
 <section class="section-card" id="schedule">
 <h2>Schedule at a glance</h2>
-<p>Click a session to jump to its readings.</p>
+<p>Click a {{WORD}} to jump to its readings.</p>
 {{SCHEDULE}}
-<p class="tiers"><b>Core</b> readings (C) are for everyone, before the session. <b>Optional</b> readings (O) go deeper. Reading IDs: <b>S1·C1</b> = session 1, core paper 1; <b>S1·O2</b> = session 1, optional paper 2. Use them to refer to papers in class. <a href="references.bib">Download all references (BibTeX)</a></p>
 </section>
-<h2 class="lecs-head" id="sessions-list">Sessions &amp; readings</h2>
-<p>Each session lists its guiding question and its readings.</p>
-<div class="ctl"><button type="button" id="openall">Open all</button><button type="button" id="closeall">Close all</button></div>
+
+<h2 class="lecs-head" id="readings">{{WORD}}s &amp; readings</h2>
+<p>{{READINGS_INTRO}}</p>
+{{KEY}}
 {{SESSIONS}}
 {{SPEAKERS}}
 {{WORKSHOPS}}
+<p class="backrow"><a class="button secondary" href="{{LAB}}/teaching/#{{TEACHING_ID}}">← Teaching overview</a></p>
 </main>
 <footer class="site-footer">
   <p><a href="https://www.linkedin.com/in/thomas-wolfers-5b96694b/">LinkedIn</a> · <a href="https://bsky.app/profile/thomaswolfers.bsky.social">Bluesky</a> · <a href="https://scholar.google.com/citations?user=4f2rdMcAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://github.com/MHM-lab">GitHub</a></p>
@@ -213,11 +232,9 @@ td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
 </footer>
 <script>
 {
-  const open = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === 'DETAILS') el.open = true; };
+  // A link to a reading (e.g. #S6-O1) opens its "Optional readings" box.
+  const open = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); const d = el && el.closest('details'); if (d) d.open = true; };
   open(); window.addEventListener('hashchange', open);
-  const all = [...document.querySelectorAll('details.lec')];
-  document.getElementById('openall').addEventListener('click', () => all.forEach(d => d.open = true));
-  document.getElementById('closeall').addEventListener('click', () => all.forEach(d => d.open = false));
 }
 </script>
 </body>
