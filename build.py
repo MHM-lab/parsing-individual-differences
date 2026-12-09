@@ -134,17 +134,21 @@ lects, rows, bib = '', '', []
 for k, (pname, ss) in enumerate(C['PARTS'], 1):
     lects += "<h3 class='parthead'><span>Part %d</span>%s</h3>\n" % (k, t(pname))
     for s in ss:
-        sp = (get('SPEAKERS') or {}).get(s.get('tag')) if len(get('SPEAKERS') or {}) > 1 else None
-        by = ("<p class='by'><img src='%s' alt='' width='28' height='28' loading='lazy'>%s %s</p>"
-              % (photo(sp[3]), t(sp[0]), t(sp[1]))) if sp else ''
-        body = ''
+        # Speaker of this session, always shown in the same place: directly under the title.
+        # Taken from speaker='Key', else from the tag when the tag is a speaker, else the course's only speaker.
+        SP = get('SPEAKERS') or {}
+        key = s.get('speaker') or (s.get('tag') if s.get('tag') in SP else (next(iter(SP)) if len(SP) == 1 else None))
+        sp = SP.get(key)
+        body = ("<p class='by'><img src='%s' alt='' width='26' height='26' loading='lazy'><span>%s %s</span></p>"
+                % (photo(sp[3]), t(sp[0]), t(sp[1]))) if sp else ''
         if s.get('sub'): body += "<p class='sub'>%s</p>" % t(s['sub'])
         if s.get('about'): body += '<p>%s</p>' % t(s['about'])
         if s.get('question'): body += "<p class='q'><b>Guiding question:</b> %s</p>" % t(s['question'])
         body += reads(s, 'C', s['core']) if s['core'] else ''
         if s['opt']:
             body += "<details><summary>Optional readings (%d)</summary>%s</details>" % (len(s['opt']), reads(s, 'O', s['opt']))
-        tag = "<span class='fld' style='color:%s'>%s</span>" % (col(s), t(s['tag'])) if s.get('tag') else ''
+        # The label on the right shows the topic or field; it is left out when the tag is the speaker (already shown below the title).
+        tag = "<span class='fld' style='color:%s'>%s</span>" % (col(s), t(s['tag'])) if s.get('tag') and s.get('tag') not in SP else ''
         lects += ("<article class='lec' id='%s-%d' style='border-left-color:%s'><header><span class='num' style='background:%s'>%d</span>"
                   "<h4>%s</h4>%s</header>%s</article>\n" % (ANCHOR, s['n'], col(s), col(s), s['n'], t(s['title']), tag, body))
         rows += ("<tr><td>%d</td><td><a href='#%s-%d'>%s</a></td><td>%d · %s</td><td><i style='background:%s'></i>%s</td><td>%d</td><td>%d</td></tr>"
