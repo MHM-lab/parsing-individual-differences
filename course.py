@@ -22,7 +22,7 @@ FACTS = [
     ('Sessions', '14, weekly, one topic each'),
     ('Format', 'Lectures, discussions and Python workshops'),
     ('Preparation', 'Read the core readings'),
-    ('Grade', 'Pass or fail, based on participation, a presentation and a written reflection'),
+    ('Assessment', 'Pass or fail, based on participation, a presentation and a written reflection'),
 ]
 
 # Optional: the small growth-chart picture beside the title (True / False).
@@ -62,7 +62,7 @@ FORMAT_STEPS = [  # (small label, bold title, description)
 FORMAT_NOTE = 'Slides are shown in the sessions and are not published online.'
 
 # Assessment: (component, what it involves)
-ASSESSMENT_INTRO = 'The course can be taken with or without a grade. The grade is **pass or fail**, based on:'
+ASSESSMENT_INTRO = 'The course is assessed as **pass or fail** only, based on:'
 ASSESSMENT = [
     ('Active participation', 'Contributing to discussions and hands-on workshops across the semester'),
     ('Presentation', 'A presentation during the course'),
