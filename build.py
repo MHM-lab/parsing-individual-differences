@@ -85,9 +85,9 @@ if get('ASSESSMENT_NOTE'):
     ass += '<p>%s</p>' % t(C['ASSESSMENT_NOTE'])
 
 # Optional extra section: text, then a list and/or a two-column table, then a closing paragraph
-E = get('EXTRA')
+EXTRAS = get('EXTRAS') or ([get('EXTRA')] if get('EXTRA') else [])
 extra = ''
-if E:
+for E in EXTRAS:
     body = '<p>%s</p>' % t(E['text'])
     if E.get('items'):
         body += '<ul>%s</ul>' % ''.join('<li>%s</li>' % t(i) for i in E['items'])
@@ -97,11 +97,11 @@ if E:
             t(h1), t(h2), ''.join('<tr><td>%s</td><td>%s</td></tr>' % (t(a), t(b)) for a, b in E['table']))
     if E.get('after'):
         body += '<p>%s</p>' % t(E['after'])
-    extra = "\n<section class='section-card' id='%s'>\n<h2>%s</h2>\n%s\n</section>\n" % (html.escape(E['id']), t(E['title']), body)
+    extra += "\n<section class='section-card' id='%s'>\n<h2>%s</h2>\n%s\n</section>\n" % (html.escape(E['id']), t(E['title']), body)
 
 # Menu at the top
 pills = [('about', 'About'), ('arc', 'Structure'), ('format', 'Format'), ('assessment', 'Assessment')]
-if E: pills.append((E['id'], E.get('pill') or E['title']))
+pills += [(E['id'], E.get('pill') or E['title']) for E in EXTRAS]
 pills += [('schedule', 'Schedule'), ('readings', 'Readings')]
 if get('SPEAKERS'): pills.append(('speakers', 'Speaker' if len(C['SPEAKERS']) == 1 else 'Speakers'))
 if get('WORKSHOPS'): pills.append(('hands-on', 'Hands-on'))
@@ -110,7 +110,10 @@ pills += '<li><a href="references.bib">All references (BibTeX)</a></li>'
 
 
 def photo(name):
-    return base64.b64encode(open(os.path.join(HERE, 'photos', name), 'rb').read()).decode()
+    """Photos are separate files in photos/ (not embedded), so the page stays small and loads fast."""
+    if not os.path.exists(os.path.join(HERE, 'photos', name)):
+        raise SystemExit('Photo not found: photos/%s' % name)
+    return 'photos/' + name
 
 
 def reads(s, kind, rs):
@@ -128,8 +131,8 @@ lects, rows, bib = '', '', []
 for k, (pname, ss) in enumerate(C['PARTS'], 1):
     lects += "<h3 class='parthead'><span>Part %d</span>%s</h3>\n" % (k, t(pname))
     for s in ss:
-        sp = (get('SPEAKERS') or {}).get(s.get('tag'))
-        by = ("<p class='by'><img src='data:image/jpeg;base64,%s' alt='' width='28' height='28'>%s %s</p>"
+        sp = (get('SPEAKERS') or {}).get(s.get('tag')) if len(get('SPEAKERS') or {}) > 1 else None
+        by = ("<p class='by'><img src='%s' alt='' width='28' height='28' loading='lazy'>%s %s</p>"
               % (photo(sp[3]), t(sp[0]), t(sp[1]))) if sp else ''
         body = ''
         if s.get('sub'): body += "<p class='sub'>%s</p>" % t(s['sub'])
@@ -162,7 +165,7 @@ if get('SPEAKERS'):
     for g, (first, last, role, img, bio) in C['SPEAKERS'].items():
         lab = ('%ss %s' if len(nums.get(g, [])) > 1 else '%s %s') % (WORD, ranges(nums.get(g, []))) if nums.get(g) else ''
         if not lab and len(C['SPEAKERS']) == 1: lab = 'All %ss' % WORD.lower()
-        speakers += ("<div class='person'><img src='data:image/jpeg;base64,%s' alt='Photo of %s %s' width='84' height='84'><div>"
+        speakers += ("<div class='person'><img src='%s' alt='Photo of %s %s' width='84' height='84' loading='lazy'><div>"
                      "<h3 class='name'><span class='first'>%s</span> <span class='last'>%s</span></h3>"
                      "<p class='role'>%s · <span class='who'><i style='background:%s'></i>%s</span></p>%s</div></div>"
                      % (photo(img), t(first), t(last), t(first), t(last), t(role), TAGS.get(g, '#4f7a37'), lab, ('<p>%s</p>' % t(bio)) if bio else ''))
@@ -210,14 +213,13 @@ def growth_chart():
 figure = growth_chart() if get('HERO_FIGURE') else ''
 subtitle = "<p class='subtitle'>%s</p>" % t(C['SUBTITLE']) if get('SUBTITLE') else ''
 
-logo = base64.b64encode(open(os.path.join(HERE, 'logo.png'), 'rb').read()).decode()
 page = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
 fill = dict(TITLE=t(C['TITLE']), PLAIN_TITLE=html.escape(C['TITLE']), SUBTITLE=subtitle, LEAD=t(C['LEAD']), META=t(C['META']),
             TEACHING_ID=html.escape(get('TEACHING_ID', C['SLUG'])), FACTS=facts,
             ABOUT=t(C['ABOUT']), OUTCOMES=''.join('<li>%s</li>' % t(o) for o in C['OUTCOMES']), PARTS=parts, LEGEND=legend,
             THREADS=threads, FORMAT=fmt, ASSESSMENT=ass, EXTRA=extra, PILLS=pills, SCHEDULE=schedule, KEY=key,
             READINGS_INTRO=t(get('READINGS_INTRO', 'Core readings are for everyone, before the session. Optional readings go deeper.')),
-            SESSIONS=lects, LOGO=logo, LAB=LAB, FIGURE=figure, SPEAKERS=speakers, WORKSHOPS=workshops, WORD=WORD,
+            SESSIONS=lects, LAB=LAB, FIGURE=figure, SPEAKERS=speakers, WORKSHOPS=workshops, WORD=WORD,
             FORMAT_TITLE=t(get('FORMAT_TITLE', 'How the sessions work')))
 for k, v in fill.items():
     page = page.replace('{{%s}}' % k, v)

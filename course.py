@@ -42,6 +42,13 @@ OUTCOMES = [
     'read an individual deviation map and judge what it can and cannot tell you',
 ]
 
+# Threads that run through several sessions: (name, session numbers, one line)
+THREADS = [
+    ('Individuals, not averages', [4, 5, 10, 11, 12, 13], 'from group differences to a chart for every person.'),
+    ('From scan to biomarker', [6, 7, 8, 9], 'what brain measurements can and cannot tell us.'),
+    ('The person behind the data', [2, 3, 14], 'from the clinic and lived experience to current lab work.'),
+]
+
 # Session format. FORMAT_TEXT is shown above the time bar; each block is (minutes, label).
 # Leave BLOCKS empty ([]) if the course has no fixed session rhythm (for example weekend blocks).
 FORMAT_TITLE = 'How the sessions work'
